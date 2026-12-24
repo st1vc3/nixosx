@@ -12,7 +12,7 @@ This repository manages system defaults, applications, command-line tools, shell
 - Xcode Command Line Tools
 - A GitHub SSH key accepted by GitHub
 
-The SSH key is required because the wallpaper flake input is a private repository. Forks must replace or remove that input before installation.
+The SSH key is required because the wallpaper flake input is a private repository (`st1vc3/nix-data`). Forks must replace or remove that input before installation.
 
 ## Before installing
 
