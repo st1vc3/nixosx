@@ -1,4 +1,4 @@
-# macosx
+# nixosx
 
 Declarative Apple Silicon macOS configuration built with nix-darwin, Home Manager, and Homebrew.
 
@@ -32,8 +32,8 @@ Homebrew activation uses `cleanup = "zap"`. Every formula and cask that should r
 Clone the repository:
 
 ```sh
-git clone https://github.com/st1vc3/macosx.git
-cd macosx
+git clone https://github.com/st1vc3/nixosx.git
+cd nixosx
 ```
 
 If macOS prompts to install the Command Line Tools, complete that installation before continuing. Then run:

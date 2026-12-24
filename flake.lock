@@ -186,11 +186,11 @@
         "rev": "fba39a204bace1202a9374ff46d1b3b1977b6ecf",
         "revCount": 6,
         "type": "git",
-        "url": "ssh://git@github.com/st1vc3/nix-data.git"
+        "url": "ssh://git@github.com/st1vc3-devops-dude/nix-data.git"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@github.com/st1vc3/nix-data.git"
+        "url": "ssh://git@github.com/st1vc3-devops-dude/nix-data.git"
       }
     }
   },

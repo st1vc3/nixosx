@@ -17,7 +17,7 @@
     simpleBar.url = "github:Jean-Tinland/simple-bar";
     simpleBar.flake = false;
 
-    wallpaper.url = "git+ssh://git@github.com/st1vc3/nix-data.git";
+    wallpaper.url = "git+ssh://git@github.com/st1vc3-devops-dude/nix-data.git";
     wallpaper.flake = false;
 
     # Its own nixpkgs: it needs a newer Rust than the stable channel has.
