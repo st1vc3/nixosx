@@ -18,9 +18,10 @@ in
 
   home.file.".config/herdr/config.toml".source = liveLink "home/.config/herdr/config.toml";
 
-  home.file.".claude/settings.json".source = liveLink "home/.claude/settings.json";
-
-  home.file.".claude/CLAUDE.md".source = liveLink "home/AGENTS.md";
+  # ~/.claude/settings.json and ~/.claude/CLAUDE.md are owned by the C14UD3
+  # repo, whose install links them and whose backup writes settings.json.
+  # Declaring them here too makes home-manager refuse to clobber those links
+  # and aborts the whole activation.
 
   home.file.".codex/AGENTS.md".source = liveLink "home/AGENTS.md";
 

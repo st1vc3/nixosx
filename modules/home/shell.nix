@@ -88,6 +88,18 @@
         fi
         herdr --remote "$remote" --session cc
       }
+
+      # Long-lived Claude Code login from `claude setup-token`, kept in the
+      # login Keychain rather than in the repository or a dotfile. Stored with:
+      #   security add-generic-password -a "$USER" -s claude-oauth-token -w
+      # Exported only when the item exists, so a machine without it falls
+      # back to the normal browser login instead of an empty token.
+      () {
+        local token
+        token="$(security find-generic-password -a "$USER" -s claude-oauth-token -w 2>/dev/null)"
+        [ -n "$token" ] && export CLAUDE_CODE_OAUTH_TOKEN="$token"
+      }
+
       generations() {
         sudo darwin-rebuild --list-generations
       }
