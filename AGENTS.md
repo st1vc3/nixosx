@@ -1,4 +1,9 @@
-# Project notes for agents
+# Agent instructions - macosx
+
+Checks: the README "Validation" section has the local commands; `.github/workflows/ci.yml` is the full set
+(it builds the darwin system on macOS with the private `wallpaper` input stubbed via
+`--override-input wallpaper path:./.github/wallpaper-stub`). Changes ship by pushing to `main`; CI must be green.
+Leave the `work` branch alone unless asked.
 
 Deliberate decisions in this repo - do NOT silently revert them:
 

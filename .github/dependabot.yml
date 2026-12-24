@@ -1,0 +1,11 @@
+# Weekly updates, one pull request per ecosystem. flake.lock is updated by
+# hand (`nix flake update` or ./upgrade.sh); Dependabot does not read it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
