@@ -1,4 +1,4 @@
-# Agent instructions - macosx
+# Agent instructions - nixosx
 
 Checks: the README "Validation" section has the local commands; `.github/workflows/ci.yml` is the full set
 (it builds the darwin system on macOS with the private `wallpaper` input stubbed via
