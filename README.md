@@ -198,6 +198,8 @@ for the password and then an MFA passcode on every connection.
 | `upgrade.sh` | Moves Nix pins, Homebrew packages, and macOS forward, then activates |
 | `check-skhd.sh` | skhd health and permission check |
 | `vpn.sh` | GlobalProtect VPN client over openconnect |
+| `AGENTS.md`, `CLAUDE.md` | Instructions for coding agents (`CLAUDE.md` imports `AGENTS.md`) |
+| `.github/` | CI workflow, Dependabot, and the wallpaper stub CI builds with |
 
 ## Operational notes
 
