@@ -40,7 +40,7 @@ while [ $# -gt 0 ]; do
     --gc)
       GC=1
       shift
-      if [ $# -gt 0 ] && printf '%s' "${1:-}" | grep -qE '^[0-9]+$'; then
+      if [ $# -gt 0 ] && [[ $1 =~ ^[0-9]+$ ]]; then
         GC_DAYS="$1"
         shift
       fi

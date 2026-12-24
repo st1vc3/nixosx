@@ -14,7 +14,7 @@ fi
 SKHD_BIN="$(plutil -extract ProgramArguments.0 raw -o - "$PLIST")"
 
 skhd_running() {
-  launchctl print "$SERVICE" 2>/dev/null | grep -q "pid = "
+  grep -q "pid = " < <(launchctl print "$SERVICE" 2>/dev/null)
 }
 
 kick_skhd() {
