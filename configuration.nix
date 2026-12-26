@@ -39,6 +39,7 @@
     trust.taps = [
       "nikitabobko/tap"
       "FelixKratz/formulae"
+      "st1vc3/tap"
     ];
   };
   homebrew = {
@@ -49,6 +50,7 @@
     taps = [
       "nikitabobko/tap"
       "FelixKratz/formulae"
+      "st1vc3/tap"
     ];
     brews = [
       "FelixKratz/formulae/borders"
@@ -97,6 +99,8 @@
       "utm"
       "hammerspoon"
       "nikitabobko/tap/aerospace"
+      # The menu bar app; it also runs the daemon (see programs.obojeno).
+      "st1vc3/tap/obojeno"
       "telegram"
       "whatsapp"
       "font-hack-nerd-font"

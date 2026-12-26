@@ -136,11 +136,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795214722,
-        "narHash": "sha256-d8DG+nU7MEOeOcGl0tjphH0Kkcr14cCns10ortEiofQ=",
+        "lastModified": 1798113353,
+        "narHash": "sha256-xLS31lzohSBwPZPB9Q3Row7XRJkmxoOhcBpj3/XQeq0=",
         "owner": "st1vc3",
         "repo": "obojeno",
-        "rev": "1d1761a6e048c4ffdd7bc587ca046452d657a0c5",
+        "rev": "9167a3bb8f8ba7da471b8e3bd49498680934873f",
         "type": "github"
       },
       "original": {

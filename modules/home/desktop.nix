@@ -82,6 +82,9 @@ in
   # home/.simplebarrc with the colors of the current wallpaper merged in.
   programs.obojeno = {
     enable = true;
+    # Obojeno.app (the Homebrew cask) starts the daemon; this module only
+    # declares the settings.
+    startAtLogin = false;
     integrations.starship = true;
     settings.targets = {
       borders = { };
