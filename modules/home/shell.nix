@@ -16,10 +16,10 @@
     };
 
     shellAliases = {
-      ls = "eza --icons";
-      ll = "eza -lh --icons --git";
-      la = "eza -lah --icons --git";
-      tree = "eza --tree --icons";
+      ls = "eza --icons=auto";
+      ll = "eza -lh --icons=auto --git";
+      la = "eza -lah --icons=auto --git";
+      tree = "eza --tree --icons=auto";
       cat = "bat";
       grep = "rg --color=auto";
       diff = "diff --color=auto";
