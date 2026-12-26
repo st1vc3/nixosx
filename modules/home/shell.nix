@@ -40,7 +40,6 @@
       glog = ''PAGER="less -F -X" git log'';
       gadog = ''PAGER="less -F -X" git log --all --decorate --oneline --graph'';
       cc = "claude --dangerously-skip-permissions";
-      vpn = "$HOME/.dotfiles/vpn.sh";
       co = "codex --full-auto";
       cx = "codex --dangerously-bypass-approvals-and-sandbox";
       c = "clear";
@@ -56,15 +55,21 @@
       zstyle ':completion:*' menu select
       zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
+      # Both rehash even on failure: a switch that succeeded before a later
+      # step failed (such as the skhd check) has still installed new binaries.
       rebuild() {
-        "$HOME/.dotfiles/rebuild.sh" || return
+        "$HOME/.dotfiles/rebuild.sh" "$@"
+        local rc=$?
         rehash
+        return $rc
       }
       # rebuild applies the pins already in flake.lock; upgrade is the explicit
       # step that moves those pins, Homebrew, and macOS forward.
       upgrade() {
-        "$HOME/.dotfiles/upgrade.sh" "$@" || return
+        "$HOME/.dotfiles/upgrade.sh" "$@"
+        local rc=$?
         rehash
+        return $rc
       }
       # The remote host is machine-specific, so it lives in the untracked .env
       # rather than in the repository; see .env.example.

@@ -16,9 +16,12 @@ Moves every pinned version forward, then activates the result:
 
   1. nix flake update  - repoints flake.lock at current upstream
   2. rebuild.sh        - builds and switches to the new inputs
-  3. brew update       - refreshes Homebrew's formula index
-  4. brew upgrade      - upgrades installed formulae and casks
-  5. softwareupdate    - installs pending macOS updates
+  3. check-skhd.sh     - verifies skhd, whose Accessibility grant a new
+                         store path can break; a failure is reported at
+                         the end but does not stop the upgrade
+  4. brew update       - refreshes Homebrew's formula index
+  5. brew upgrade      - upgrades installed formulae and casks
+  6. softwareupdate    - installs pending macOS updates
 
 rebuild.sh alone deliberately does none of this: it rebuilds from the
 pins already in flake.lock, so it is reproducible. This script is the
@@ -88,7 +91,9 @@ fi
 # while the machine is still entirely on its old versions. Only flake.lock has
 # changed at this point, and that is one `git checkout` away from undone.
 echo "==> Activating the updated system"
-if ! "$DIR/rebuild.sh"; then
+# The skhd check runs separately below, so a failure here means the switch
+# itself failed and the machine is still on its old generation.
+if ! "$DIR/rebuild.sh" --no-skhd-check; then
   if [ "$LOCK_BEFORE" != "$LOCK_AFTER" ]; then
     cat >&2 <<EOM
 
@@ -101,6 +106,17 @@ EOM
   fi
   exit 1
 fi
+
+# The switch succeeded, so a dead skhd must not abort the rest of the upgrade
+# or be mistaken for a failed switch. check-skhd.sh offers Ctrl-C to give up
+# waiting for the Accessibility grant; the INT trap lets that end only the
+# check, which the child still dies from, while this script carries on.
+SKHD_OK=1
+trap ':' INT
+if ! "$DIR/check-skhd.sh"; then
+  SKHD_OK=0
+fi
+trap - INT
 
 if command -v brew >/dev/null 2>&1; then
   echo "==> Updating Homebrew"
@@ -134,6 +150,17 @@ if [ "$LOCK_BEFORE" != "$LOCK_AFTER" ]; then
 EOM
 fi
 
+if [ "$SKHD_OK" -eq 0 ]; then
+  cat >&2 <<EOM
+
+==> The system was switched, but skhd is not running, so hotkeys are dead.
+    Grant it Accessibility access, then verify with:
+
+    "$DIR/check-skhd.sh"
+
+EOM
+fi
+
 # macOS runs last because its updates may need a restart, which would cut off
 # anything scheduled after it. `--all` covers the updates softwareupdate deems
 # appropriate for this release; major macOS upgrades are not among them.
@@ -146,4 +173,8 @@ if [ "$MACOS" -eq 1 ]; then
   fi
 else
   echo "==> Skipping macOS software updates (--no-macos)"
+fi
+
+if [ "$SKHD_OK" -eq 0 ]; then
+  exit 1
 fi

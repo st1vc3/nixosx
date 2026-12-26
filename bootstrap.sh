@@ -92,7 +92,7 @@ else
   printf 'DOTFILES_USER=%s\n' "$REAL_USER" >>"$DIR/.env"
 fi
 echo "    .env is configured for \"$REAL_USER\""
-echo "    Fill in the remaining values in .env before using rcc or vpn."
+echo "    Fill in the remaining values in .env before using rcc."
 
 # Pick up DOTFILES_WORK_MACHINE (and anything else already filled in) so it
 # can be passed through to sudo below, which otherwise scrubs it.
