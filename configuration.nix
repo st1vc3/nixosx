@@ -54,6 +54,7 @@
     ];
     brews = [
       "FelixKratz/formulae/borders"
+      "st1vc3/tap/lethyn"
       "herdr"
       "opencode"
       "ripgrep"
