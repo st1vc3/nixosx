@@ -20,7 +20,8 @@ Moves every pinned version forward, then activates the result:
                          store path can break; a failure is reported at
                          the end but does not stop the upgrade
   4. brew update       - refreshes Homebrew's formula index
-  5. brew upgrade      - upgrades installed formulae and casks
+  5. brew upgrade      - upgrades installed formulae and casks; like skhd, a
+                         Homebrew failure is reported at the end
   6. softwareupdate    - installs pending macOS updates
 
 rebuild.sh alone deliberately does none of this: it rebuilds from the
@@ -118,15 +119,17 @@ if ! "$DIR/check-skhd.sh"; then
 fi
 trap - INT
 
+# One broken cask or a network hiccup must not cut off the steps below either.
+BREW_OK=1
 if command -v brew >/dev/null 2>&1; then
   echo "==> Updating Homebrew"
-  brew update
+  brew update || BREW_OK=0
 
   echo "==> Upgrading Homebrew packages"
   # `homebrew.onActivation.upgrade` is deliberately left off in
   # configuration.nix, so darwin-rebuild installs declared packages but never
   # bumps them. This is the only place Homebrew versions move.
-  brew upgrade
+  brew upgrade || BREW_OK=0
 else
   echo "==> Skipping Homebrew (brew is not on PATH)"
 fi
@@ -161,6 +164,17 @@ if [ "$SKHD_OK" -eq 0 ]; then
 EOM
 fi
 
+if [ "$BREW_OK" -eq 0 ]; then
+  cat >&2 <<EOM
+
+==> The system was switched, but Homebrew failed; see its errors above.
+    Try it again with:
+
+    brew update && brew upgrade
+
+EOM
+fi
+
 # macOS runs last because its updates may need a restart, which would cut off
 # anything scheduled after it. `--all` covers the updates softwareupdate deems
 # appropriate for this release; major macOS upgrades are not among them.
@@ -175,6 +189,6 @@ else
   echo "==> Skipping macOS software updates (--no-macos)"
 fi
 
-if [ "$SKHD_OK" -eq 0 ]; then
+if [ "$SKHD_OK" -eq 0 ] || [ "$BREW_OK" -eq 0 ]; then
   exit 1
 fi
