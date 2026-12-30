@@ -1,4 +1,10 @@
-{ user, wallpaper, workMachine, lib, ... }:
+{
+  user,
+  wallpaper,
+  workMachine,
+  lib,
+  ...
+}:
 
 {
   nix.enable = false;
@@ -22,7 +28,7 @@
     dock.autohide = true;
     dock.autohide-time-modifier = 0.0;
     dock.orientation = "left";
-    dock.persistent-apps = [];
+    dock.persistent-apps = [ ];
     dock.show-recents = false;
     dock.persistent-others = [
       { folder = "/Users/${user}/Downloads"; }
@@ -109,7 +115,8 @@
       "tailscale-app"
       "nordvpn"
       "onlyoffice"
-    ] ++ lib.optionals workMachine [
+    ]
+    ++ lib.optionals workMachine [
       "webex"
       "microsoft-teams"
     ];

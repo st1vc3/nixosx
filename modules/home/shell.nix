@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   programs.zsh = {
@@ -206,10 +211,22 @@
         conflicted = "[⚡$count ](bold red)";
       };
 
-      nodejs = { symbol = ""; format = "[$symbol $version](green) "; };
-      rust = { symbol = ""; format = "[$symbol $version](red) "; };
-      golang = { symbol = ""; format = "[$symbol $version](cyan) "; };
-      php = { symbol = ""; format = "[$symbol $version](purple) "; };
+      nodejs = {
+        symbol = "";
+        format = "[$symbol $version](green) ";
+      };
+      rust = {
+        symbol = "";
+        format = "[$symbol $version](red) ";
+      };
+      golang = {
+        symbol = "";
+        format = "[$symbol $version](cyan) ";
+      };
+      php = {
+        symbol = "";
+        format = "[$symbol $version](purple) ";
+      };
 
       character = {
         success_symbol = "[❯](green)";

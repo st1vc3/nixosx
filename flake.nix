@@ -24,7 +24,18 @@
     obojeno.url = "github:st1vc3/obojeno";
   };
 
-  outputs = inputs@{ self, nix-darwin, nix-homebrew, home-manager, nixpkgs, firefox-addons, simpleBar, wallpaper, obojeno }:
+  outputs =
+    {
+      nix-darwin,
+      nix-homebrew,
+      home-manager,
+      nixpkgs,
+      firefox-addons,
+      simpleBar,
+      wallpaper,
+      obojeno,
+      ...
+    }:
     let
       # The account name is machine-specific, so it comes from DOTFILES_USER,
       # which rebuild.sh exports from the untracked .env. Pure evaluation, as
@@ -47,7 +58,14 @@
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
             home-manager.sharedModules = [ obojeno.homeManagerModules.default ];
-            home-manager.extraSpecialArgs = { inherit user firefox-addons simpleBar wallpaper; };
+            home-manager.extraSpecialArgs = {
+              inherit
+                user
+                firefox-addons
+                simpleBar
+                wallpaper
+                ;
+            };
             home-manager.users.${user} = import ./home.nix;
           }
         ];
